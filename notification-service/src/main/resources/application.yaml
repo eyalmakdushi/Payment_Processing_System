@@ -1,0 +1,50 @@
+server:
+  port: 8081
+
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: notification-service
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27018/notificationdb
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: notification-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.example.notification.messaging,com.example.payment.kafka.model"
+
+logging:
+  level:
+    root: INFO
+    org.springframework.kafka: INFO
+    com.example.notification: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,loggers,mappings
+  endpoint:
+    health:
+      show-details: always
+  health:
+    mongo:
+      enabled: true
+    kafka:
+      enabled: true
+  metrics:
+    export:
+      simple:
+        enabled: true

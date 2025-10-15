@@ -1,0 +1,556 @@
+{
+	"info": {
+		"_postman_id": "payment-assessment-collection",
+		"name": "Payment Assessment - API Collection",
+		"description": "Comprehensive API collection for Payment Processing System",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Infrastructure Health",
+			"item": [
+				{
+					"name": "Payment Service Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{payment_service_url}}/actuator/health",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						}
+					}
+				},
+				{
+					"name": "Notification Service Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{notification_service_url}}/actuator/health",
+							"host": [
+								"{{notification_service_url}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Account Management",
+			"item": [
+				{
+					"name": "Create Account - USD",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"accountNumber\": \"USD123456\",\n  \"accountHolderName\": \"John Doe\",\n  \"accountHolderEmail\": \"john.doe@email.com\",\n  \"accountHolderPhone\": \"+1234567890\",\n  \"accountType\": \"CHECKING\",\n  \"balance\": 1000.00,\n  \"currency\": \"USD\",\n  \"status\": \"ACTIVE\",\n  \"dailyLimit\": 5000.00,\n  \"dailyTransactionLimit\": 10\n}"
+						},
+						"url": {
+							"raw": "{{payment_service_url}}/accounts",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"accounts"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Account - EUR",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"accountNumber\": \"EUR123456\",\n  \"accountHolderName\": \"Jane Smith\",\n  \"accountHolderEmail\": \"jane.smith@email.com\",\n  \"accountHolderPhone\": \"+33123456789\",\n  \"accountType\": \"SAVINGS\",\n  \"balance\": 2000.00,\n  \"currency\": \"EUR\",\n  \"status\": \"ACTIVE\",\n  \"dailyLimit\": 8000.00,\n  \"dailyTransactionLimit\": 15\n}"
+						},
+						"url": {
+							"raw": "{{payment_service_url}}/accounts",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"accounts"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Account by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{payment_service_url}}/accounts/{{account_id}}",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"accounts",
+								"{{account_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get All Accounts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{payment_service_url}}/accounts",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"accounts"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Payment Operations",
+			"item": [
+				{
+					"name": "Create Payment - Valid",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceAccountId\": \"{{source_account_id}}\",\n  \"destinationAccountId\": \"{{destination_account_id}}\",\n  \"amount\": 100.50,\n  \"currency\": \"USD\",\n  \"description\": \"Payment for invoice #12345\",\n  \"reference\": \"INV-12345\"\n}"
+						},
+						"url": {
+							"raw": "{{payment_service_url}}/payments",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"payments"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Payment by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{payment_service_url}}/payments/{{payment_id}}",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"payments",
+								"{{payment_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Payments by Account",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{payment_service_url}}/payments/account/{{account_id}}?page=0&size=20",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"payments",
+								"account",
+								"{{account_id}}"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Payment Statistics - Daily",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{payment_service_url}}/payments/account/{{account_id}}/statistics?period=DAILY",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"payments",
+								"account",
+								"{{account_id}}",
+								"statistics"
+							],
+							"query": [
+								{
+									"key": "period",
+									"value": "DAILY"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Payment Statistics - Weekly",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{payment_service_url}}/payments/account/{{account_id}}/statistics?period=WEEKLY",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"payments",
+								"account",
+								"{{account_id}}",
+								"statistics"
+							],
+							"query": [
+								{
+									"key": "period",
+									"value": "WEEKLY"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Payment Statistics - Monthly",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{payment_service_url}}/payments/account/{{account_id}}/statistics?period=MONTHLY",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"payments",
+								"account",
+								"{{account_id}}",
+								"statistics"
+							],
+							"query": [
+								{
+									"key": "period",
+									"value": "MONTHLY"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Cancel Payment",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{payment_service_url}}/payments/{{payment_id}}/cancel",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"payments",
+								"{{payment_id}}",
+								"cancel"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Validation Tests",
+			"item": [
+				{
+					"name": "Negative Amount",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceAccountId\": \"{{source_account_id}}\",\n  \"destinationAccountId\": \"{{destination_account_id}}\",\n  \"amount\": -10.00,\n  \"currency\": \"USD\",\n  \"description\": \"Invalid negative amount\"\n}"
+						},
+						"url": {
+							"raw": "{{payment_service_url}}/payments",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"payments"
+							]
+						}
+					}
+				},
+				{
+					"name": "Invalid Currency",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceAccountId\": \"{{source_account_id}}\",\n  \"destinationAccountId\": \"{{destination_account_id}}\",\n  \"amount\": 10.00,\n  \"currency\": \"JPY\",\n  \"description\": \"Invalid currency\"\n}"
+						},
+						"url": {
+							"raw": "{{payment_service_url}}/payments",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"payments"
+							]
+						}
+					}
+				},
+				{
+					"name": "Same Account",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceAccountId\": \"{{source_account_id}}\",\n  \"destinationAccountId\": \"{{source_account_id}}\",\n  \"amount\": 10.00,\n  \"currency\": \"USD\",\n  \"description\": \"Same account test\"\n}"
+						},
+						"url": {
+							"raw": "{{payment_service_url}}/payments",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"payments"
+							]
+						}
+					}
+				},
+				{
+					"name": "Insufficient Balance",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"sourceAccountId\": \"{{source_account_id}}\",\n  \"destinationAccountId\": \"{{destination_account_id}}\",\n  \"amount\": 2000.00,\n  \"currency\": \"USD\",\n  \"description\": \"Insufficient balance test\"\n}"
+						},
+						"url": {
+							"raw": "{{payment_service_url}}/payments",
+							"host": [
+								"{{payment_service_url}}"
+							],
+							"path": [
+								"payments"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Notification Service",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{notification_service_url}}/health",
+							"host": [
+								"{{notification_service_url}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Notification by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{notification_service_url}}/notifications/{{notification_id}}",
+							"host": [
+								"{{notification_service_url}}"
+							],
+							"path": [
+								"notifications",
+								"{{notification_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Notifications by Payment ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{notification_service_url}}/notifications/payment/{{payment_id}}",
+							"host": [
+								"{{notification_service_url}}"
+							],
+							"path": [
+								"notifications",
+								"payment",
+								"{{payment_id}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Notifications by Account",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{notification_service_url}}/notifications/account/{{account_id}}?page=0&size=20",
+							"host": [
+								"{{notification_service_url}}"
+							],
+							"path": [
+								"notifications",
+								"account",
+								"{{account_id}}"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "0"
+								},
+								{
+									"key": "size",
+									"value": "20"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Notification Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{notification_service_url}}/notifications/account/{{account_id}}/statistics?period=DAILY",
+							"host": [
+								"{{notification_service_url}}"
+							],
+							"path": [
+								"notifications",
+								"account",
+								"{{account_id}}",
+								"statistics"
+							],
+							"query": [
+								{
+									"key": "period",
+									"value": "DAILY"
+								}
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "payment_service_url",
+			"value": "http://localhost:8080/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "notification_service_url",
+			"value": "http://localhost:8081/api/v1",
+			"type": "string"
+		},
+		{
+			"key": "account_id",
+			"value": "68eb8ea01a7ecd70a556e24a",
+			"type": "string"
+		},
+		{
+			"key": "source_account_id",
+			"value": "68eb8ea01a7ecd70a556e24a",
+			"type": "string"
+		},
+		{
+			"key": "destination_account_id",
+			"value": "68eb8eaf1a7ecd70a556e24b",
+			"type": "string"
+		},
+		{
+			"key": "payment_id",
+			"value": "68eb8ed11a7ecd70a556e24c",
+			"type": "string"
+		},
+		{
+			"key": "notification_id",
+			"value": "NOT-123456",
+			"type": "string"
+		}
+	]
+}
